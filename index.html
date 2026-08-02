@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Jeu de déchiffrement</title>
+
+    <style>
+#intro{
+    background:black;
+    color:#00ff66;
+    min-height:100vh;
+    padding:40px;
+    font-family:Courier New, monospace;
+}
+#introImage{
+    background:black;
+    min-height:100vh;
+    text-align:center;
+}
+#logo{
+    margin-top:150px;
+}
+
+#mission{
+    max-width:900px;
+    margin:auto;
+    text-align:left;
+}
+
+#texteMission{
+    white-space:pre-wrap;
+    font-size:22px;
+    line-height:1.8;
+}
+
+#boutonMission{
+    margin-top:40px;
+    font-size:22px;
+}
+    body {
+        background: linear-gradient(#ffe8b6, #fff7e6);
+        font-family: "Georgia", serif;
+        text-align: center;
+        padding: 40px;
+        color: #5b3a1a;
+    }
+
+    h1 {
+        font-size: 40px;
+        margin-bottom: 30px;
+    }
+
+#message {
+    background: white;
+    border: 3px solid #c28b3c;
+    border-radius: 15px;
+    padding: 30px;
+    max-width: 900px;
+    margin: auto;
+    font-size: 22px;
+    line-height: 2;
+    letter-spacing: 2px;
+    word-spacing: 20px;
+    min-height: 150px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+
+    }
+
+    #clavier {
+    margin-top: 30px;
+}
+
+.mot {
+    display: inline-block;
+    margin-right: 35px;
+}
+
+    button {
+        background: #c28b3c;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin: 5px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+#imageErreur {
+    display: block;
+    margin: 20px auto;
+    width: 300px;
+    border-radius: 15px;
+    border: 3px solid #c28b3c;
+
+}
+#imageErreur {
+    display: block;
+    margin: 20px auto;
+    width:300px;
+}
+#surprise {
+    animation: apparition 1.5s;
+}
+
+@keyframes apparition {
+    from {
+        opacity:0;
+        transform:scale(0.95);
+    }
+
+    to {
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+button:hover {
+    background: #8f5f20;
+    transform: scale(1.1);
+}
+#surprise {
+    animation: apparition 1.5s;
+}
+
+@keyframes apparition {
+    from {
+        opacity:0;
+        transform:scale(0.95);
+    }
+
+    to {
+        opacity:1;
+        transform:scale(1);
+    }
+}
+    </style>
+
+
+
+</head>
+
+
+<body>
+<div id="intro">
+
+    <div id="logo">
+        <h1>🕵️ AGENCE DUDU</h1>
+        <h2>DOSSIER CONFIDENTIEL</h2>
+        <p>Initialisation du système...</p>
+    </div>
+
+    <div id="mission" style="display:none;">
+
+        <h1>📁 ORDRE DE MISSION</h1>
+
+        <pre id="texteMission"></pre>
+
+        <button id="boutonMission" style="display:none;">
+            🛡️ ACCORD 007
+        </button>
+
+    </div>
+
+</div>
+<div id="introImage" style="display:none;">
+
+    <img src="dudu007.JPG"
+         style="width:80%; max-width:700px; margin-top:80px;">
+
+</div>
+<div id="jeu" style="display:none;">
+
+<h1>Mission pour DUDU 007</h1>
+<p id="essais">Essais restants : 1</p>
+
+
+<textarea id="texteOriginal" style="display:none;">
+Aujourd'hui, je ne voulais pas t'offrir un cadeau comme les autres. J'avais envie que tu le découvres petit à petit, parce que les plus beaux souvenirs commencent souvent par un peu de mystère.
+
+Prépare ta valise, garde quelques jours de libre, et surtout ton plus beau sourire. Dans quelques semaines, nous allons vivre une aventure à deux, loin du quotidien, sous le soleil, entre les plages, les palmiers et l'océan.
+
+Cette surprise est mon cadeau d'anniversaire pour toi, parce que je voulais t'offrir bien plus qu'un objet : des souvenirs que nous construirons ensemble.
+
+Notre destination est OUPSI regardes la troisième enveloppe.
+
+J'ai hâte de partager ce voyage avec toi. Bon anniversaire, mon amour, JE t'aime !
+</textarea>
+
+
+<div id="accueil">
+
+    <img id="imageMission" src="bubu-dudu.jpg">
+
+    <br>
+
+    <button id="boutonSecret" onclick="convertir()">🔐 Top Secret</button>
+
+</div>
+
+
+<div id="clavier" style="display:none;"></div>
+
+<p id="message" style="display:none;"></p>
+
+<button id="boutonReussite" style="display:none;">
+✈️ Découvrir la surprise
+</button>
+<div id="chargement" style="display:none;">
+
+    <h1>🔐 Accès sécurisé</h1>
+
+    <p id="texteChargement">
+Initialisation de la récompense...
+</p>
+
+<p id="compteur">5</p>
+    
+
+</div>
+<div id="surprise" style="display:none;">
+
+    <h1>🎉 Mission réussie !</h1>
+
+    <p>Prépare tes valises...</p>
+
+    <img src="billet-avion.jpg" style="width:90%; max-width:1000px;">
+
+</div>
+
+<img id="imageErreur" src="echec-mission.jpg" style="display:none; width:300px;">
+
+</div>
+
+
+<script>
+window.scrollTo(0,0);
+const texteMission = `
+
+Bonjour Agent DUDU 007.
+
+Vous avez été sélectionné pour une mission
+de la plus haute importance.
+
+Les informations qui vont suivre sont
+strictement confidentielles.
+
+Votre objectif est de déchiffrer un message.
+
+Si vous réussissez,
+une récompense exceptionnelle vous attend.
+
+En cas d'échec,
+le dossier sera immédiatement détruit.
+
+Analyse biométrique...
+`;
+
+setTimeout(function(){
+
+    document.getElementById("logo").style.display="none";
+
+    document.getElementById("mission").style.display="block";
+
+    machineAEcrire();
+
+},5000);
+let index=0;
+
+function machineAEcrire(){
+
+    if(index < texteMission.length){
+
+        document.getElementById("texteMission").innerHTML += texteMission.charAt(index);
+
+        index++;
+
+        setTimeout(machineAEcrire,35);
+
+    }
+
+    else{
+
+        verifierIdentite();
+
+    }
+
+}
+function verifierIdentite(){
+
+    setTimeout(function(){
+
+        document.getElementById("texteMission").innerHTML +=
+        "\n\nIdentité confirmée.";
+
+    },1000);
+
+    setTimeout(function(){
+
+        document.getElementById("texteMission").innerHTML +=
+        "\nAccès autorisé.";
+
+    },2500);
+
+    setTimeout(function(){
+
+        document.getElementById("boutonMission").style.display="inline-block";
+
+    },4000);
+
+}
+document.getElementById("boutonMission").onclick = function(){
+
+    // Cache la mission
+    document.getElementById("intro").style.display = "none";
+
+    // Affiche DUDU 007 pendant 5 secondes
+    document.getElementById("introImage").style.display = "block";
+
+    setTimeout(function(){
+
+        // Cache l'image DUDU
+        document.getElementById("introImage").style.display = "none";
+
+        // Affiche le jeu
+        document.getElementById("jeu").style.display = "block";
+
+        // Retour en haut de page
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+
+    },5000);
+
+};
+
+let essaisRestants =1;
+let jeuBloque = false;
+let correspondance = {
+    A: "1",
+    B: "2",
+    C: "3",
+    D: "4",
+    E: "5",
+    F: "6",
+    G: "7",
+    H: "8",
+    I: "9",
+    J: "10",
+    K: "11",
+    L: "12",
+    M: "13",
+    N: "14",
+    O: "15",
+    P: "16",
+    Q: "17",
+    R: "18",
+    S: "19",
+    T: "20",
+    U: "21",
+    V: "22",
+    W: "23",
+    X: "24",
+    Y: "25",
+    Z: "26"
+};
+
+
+let alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+let clavier = document.getElementById("clavier");
+
+for (let lettre of alphabet) {
+
+    let bouton = document.createElement("button");
+
+    bouton.innerHTML = lettre;
+
+    bouton.onclick = function() {
+        trouverLettre(lettre);
+    };
+
+    clavier.appendChild(bouton);
+
+}
+
+function convertir() {
+
+    let texte = document.getElementById("texteOriginal").value;
+
+    let resultat = "";
+    let mot = "";
+
+    for (let lettre of texte.toUpperCase()) {
+
+        if (lettre >= "A" && lettre <= "Z") {
+
+            mot += correspondance[lettre] + " ";
+
+        } else {
+
+            if (mot !== "") {
+                resultat += '<span class="mot">' + mot + '</span>';
+                mot = "";
+            }
+
+            resultat += lettre;
+        }
+    }
+
+    if (mot !== "") {
+        resultat += '<span class="mot">' + mot + '</span>';
+    }
+
+    afficherProgressivement(resultat);
+
+document.getElementById("boutonSecret").style.display = "none";
+
+document.getElementById("imageMission").style.display = "none";
+
+document.getElementById("message").style.display = "block";
+
+document.getElementById("clavier").style.display = "block";
+}
+function recommencer() {
+    location.reload();
+
+}
+
+
+function afficherProgressivement(texte) {
+
+    let message = document.getElementById("message");
+
+    message.innerHTML = texte;
+
+
+}
+
+   
+function trouverLettre(lettre) {
+
+    if (jeuBloque) {
+        return;
+    }
+
+    let chiffre = correspondance[lettre];
+
+    let trouve = false;
+
+    let mots = document.querySelectorAll(".mot");
+
+    mots.forEach(function(mot) {
+
+        let texte = mot.innerHTML;
+
+        let recherche = new RegExp("\\b" + chiffre + "\\b", "g");
+
+        if (recherche.test(texte)) {
+    trouve = true;
+    texte = texte.replace(recherche, lettre);
+    mot.innerHTML = texte;
+}
+
+
+    });
+
+
+    if (!trouve) {
+
+ let image = document.getElementById("imageErreur");
+
+image.style.display = "block";
+    essaisRestants--;
+
+    document.getElementById("essais").innerHTML =
+    "Essais restants : " + essaisRestants;
+
+
+        if (essaisRestants === 0) {
+document.getElementById("boutonReussite").style.display = "none";
+document.getElementById("boutonSecret").style.display = "inline-block";
+document.getElementById("boutonSecret").innerHTML = "🔄 Recommencer";
+document.getElementById("boutonSecret").onclick = function() {
+
+    essaisRestants = 1;
+    jeuBloque = false;
+
+    document.getElementById("essais").innerHTML = "Essais restants : 1";
+
+    document.getElementById("imageErreur").style.display = "none";
+
+    document.getElementById("boutonSecret").style.display = "none";
+
+    convertir();
+
+};
+
+            jeuBloque = true;
+document.getElementById("imageErreur").style.display = "block";
+
+            document.getElementById("message").innerHTML =
+            "🔒 Mission échouée ! Trop d'erreurs. Clique sur recommencer.";
+
+        }
+    }
+verifierVictoire();
+}
+
+function verifierVictoire() {
+
+    if (jeuBloque) {
+        return;
+    }
+
+    let texte = document.getElementById("message").innerText;
+
+    if (!texte.match(/\d+/)) {
+
+        document.getElementById("boutonReussite").style.display = "inline-block";
+
+        document.getElementById("boutonReussite").onclick = function() {
+
+            document.getElementById("message").style.display = "none";
+            document.getElementById("clavier").style.display = "none";
+            document.getElementById("boutonReussite").style.display = "none";
+
+            let chargement = document.getElementById("chargement");
+            chargement.style.display = "block";
+
+            let compteur = 5;
+
+            let interval = setInterval(function(){
+
+    compteur--;
+
+    document.getElementById("compteur").innerHTML = compteur;
+
+    if(compteur <= 0){
+
+        clearInterval(interval);
+
+        chargement.style.display = "none";
+
+        // Affiche la surprise
+        let surprise = document.getElementById("surprise");
+        surprise.style.display = "block";
+
+        // Force le navigateur à recalculer la page puis remonte
+        setTimeout(function(){
+
+            window.scrollTo({
+                top: 0,
+                left: 0,
+                behavior: "smooth"
+            });
+
+        }, 50);
+
+    }
+
+},1000);
+
+        };
+
+    }
+
+}
+</script>
+html {
+    scroll-behavior: smooth;
+}
+
+</body>
+
+</html>
